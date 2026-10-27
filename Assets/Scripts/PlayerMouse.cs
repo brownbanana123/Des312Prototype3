@@ -5,7 +5,7 @@ public class PlayerMouse : MonoBehaviour
 {
     Rigidbody2D rb;
     Vector2 mousePosition;
-    public float catchUpSpeed = 0.12f;
+    public float catchUpSpeed;
 
     void Start()
     {
