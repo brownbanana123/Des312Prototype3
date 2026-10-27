@@ -19,7 +19,7 @@ public class Door : MonoBehaviour
         obstacle = GetComponent<NavMeshObstacle>();
 
         closedPosition = transform.position;
-        openedPosition = closedPosition + Vector3.up * distance;
+        openedPosition = closedPosition + transform.up * distance;
     }
 
     // Update is called once per frame

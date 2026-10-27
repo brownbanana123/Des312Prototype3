@@ -3,7 +3,7 @@ using TMPro;
 
 public class PressurePlate : MonoBehaviour
 {
-    public Door door;
+    public Door[] doors;
     public TMP_Text doorText;
 
     public float textTime;
@@ -27,7 +27,11 @@ public class PressurePlate : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        door.OpenDoor();
+        foreach (Door door in doors)
+        {
+            door.OpenDoor();
+        }
+        
 
         doorText.gameObject.SetActive(true);
 
