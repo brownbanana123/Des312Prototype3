@@ -8,9 +8,9 @@ public class PlayerHealth : MonoBehaviour
 
     public Slider healthBar;
 
-    private bool invincible = false;
-    private float invincibleTimer;
-    public float invincibility = 1.5f;
+    private bool invincible = false; //if player is invincible
+    private float invincibleTimer; //how long elapsed player has been invincible for
+    public float invincibilityTime = 1.5f; //customise time player stays invincible
 
     void Start()
     {
@@ -25,7 +25,7 @@ public class PlayerHealth : MonoBehaviour
         {
             invincibleTimer += Time.deltaTime;
 
-            if (invincibleTimer > invincibility) 
+            if (invincibleTimer > invincibilityTime) 
             {
                 invincible = false;
                 invincibleTimer = 0;
@@ -34,8 +34,8 @@ public class PlayerHealth : MonoBehaviour
     }
     public void TakeDamage(float damage)
     {
-        if (invincible)
-            return;
+        if (invincible) //stops damage being taken if invincible is true  
+            return; 
 
         health -= damage;
         healthBar.value = health;

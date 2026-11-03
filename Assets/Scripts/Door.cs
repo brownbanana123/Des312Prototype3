@@ -7,10 +7,10 @@ public class Door : MonoBehaviour
     public float distance = 0;
     public float speed = 0;
 
-    public bool stayOpen = false;
-    public float closeDelay = 0;
+    public bool stayOpen = false;   //for deciding if the door is to close after amount of time
+    public float closeDelay = 0;    //delay before door starts closing IF stayOpen is false
 
-    private Vector3 closedPosition;
+    private Vector3 closedPosition; 
     private Vector3 openedPosition;
     
     private bool isOpen = false;
@@ -31,7 +31,7 @@ public class Door : MonoBehaviour
         if (isOpen)
         {
             transform.position = Vector3.MoveTowards(transform.position, openedPosition, speed * Time.deltaTime);
-            if (!stayOpen && Vector3.Distance(transform.position, openedPosition) < 0.01f)
+            if (!stayOpen && Vector3.Distance(transform.position, openedPosition) < 0.01f) //this is so the door doesnt start shutting again before its fully open 
             {
                 closeTimer += Time.deltaTime;
                 
