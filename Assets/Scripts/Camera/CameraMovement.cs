@@ -50,19 +50,19 @@ public class CameraMovement : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.W))
         {
-            CameraPosition.y += CameraSpeed / 10;
+            CameraPosition.y += CameraSpeed * Time.deltaTime;
         }
         if (Input.GetKey(KeyCode.S)) 
         {
-            CameraPosition.y -= CameraSpeed / 10;
+            CameraPosition.y -= CameraSpeed * Time.deltaTime;
         }
         if (Input.GetKey(KeyCode.D))
         {
-            CameraPosition.x += CameraSpeed / 10;
+            CameraPosition.x += CameraSpeed * Time.deltaTime;
         }
         if (Input.GetKey(KeyCode.A))
         {
-            CameraPosition.x -= CameraSpeed / 10;
+            CameraPosition.x -= CameraSpeed * Time.deltaTime;
         }
 
         CameraPosition.x = Mathf.Clamp(CameraPosition.x, cameraBounds.min.x, cameraBounds.max.x);
