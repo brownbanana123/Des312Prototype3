@@ -1,5 +1,7 @@
 using UnityEngine;
 using TMPro;
+using System.Collections.Generic;
+using Abertay.Analytics;
 
 public class PressurePlate : MonoBehaviour
 {
@@ -10,7 +12,6 @@ public class PressurePlate : MonoBehaviour
 
     private float timer;
     private bool showText;
-
     void Update()
     {
         if (showText)
@@ -27,6 +28,12 @@ public class PressurePlate : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        Dictionary<string, object> data = new Dictionary<string, object>()
+        {
+            {"Plate", gameObject.name},
+        };
+        AnalyticsManager.SendCustomEvent("PlateActivated", data);
+
         foreach (Door door in doors)
         {
             door.OpenDoor();

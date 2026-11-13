@@ -937,7 +937,7 @@ GameObject:
   - component: {fileID: 388808484}
   - component: {fileID: 388808483}
   m_Layer: 0
-  m_Name: PlatePink
+  m_Name: PinkPlate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1021,6 +1021,7 @@ MonoBehaviour:
   - {fileID: 1616500922}
   doorText: {fileID: 1649699366}
   textTime: 2
+  plateName: 
 --- !u!212 &388808485
 SpriteRenderer:
   serializedVersion: 3
@@ -290748,7 +290749,7 @@ GameObject:
   - component: {fileID: 642804103}
   - component: {fileID: 642804104}
   m_Layer: 0
-  m_Name: PlateGreen
+  m_Name: GreenPlate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -290846,6 +290847,7 @@ MonoBehaviour:
   - {fileID: 693199871}
   doorText: {fileID: 1649699366}
   textTime: 2
+  plateName: 
 --- !u!61 &642804104
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -292424,7 +292426,7 @@ GameObject:
   - component: {fileID: 1069569569}
   - component: {fileID: 1069569568}
   m_Layer: 0
-  m_Name: PlateBlue
+  m_Name: BluePlate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -292508,6 +292510,7 @@ MonoBehaviour:
   - {fileID: 2106815819}
   doorText: {fileID: 1649699366}
   textTime: 2
+  plateName: 
 --- !u!212 &1069569570
 SpriteRenderer:
   serializedVersion: 3
