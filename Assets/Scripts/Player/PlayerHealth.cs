@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using Abertay.Analytics;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -35,7 +37,14 @@ public class PlayerHealth : MonoBehaviour
     public void TakeDamage(float damage)
     {
         if (invincible) //stops damage being taken if invincible is true  
-            return; 
+            return;
+
+        Dictionary<string, object> data = new Dictionary<string, object>()
+            {
+                {"PosX", (transform.position.x)},
+                {"PosY", (transform.position.y)}
+            };
+        AnalyticsManager.SendCustomEvent("Enemy Hit Position", data);
 
         health -= damage;
         healthBar.value = health;
@@ -53,6 +62,8 @@ public class PlayerHealth : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
+     
+
             TakeDamage(20);
         }
 

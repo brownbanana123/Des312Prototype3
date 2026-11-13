@@ -1,0 +1,3 @@
+Timestamp,UserID,Event Name,UUID,SessionID,Scene,Completed
+2026-11-10T16:11:12.9987284Z,test02,LevelComplete,cf2978d351b445839393690fe3b0e9c7,a8f3fc6454a043e1a0447a5780a7f779,MainGame,
+2026-11-13T14:10:58.3139971Z,test03,LevelComplete,bf05cebbfcda4c90b9682ba9241226d8,54f110c1073440358e08e5545fba97a0,MainGame,True
