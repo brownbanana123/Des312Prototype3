@@ -1,3 +1,5 @@
+using Abertay.Analytics;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Trap : MonoBehaviour
@@ -9,6 +11,13 @@ public class Trap : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
+            Dictionary<string, object> data = new Dictionary<string, object>()
+            {
+                {"PosX", (transform.position.x)},
+                {"PosY", (transform.position.y)}
+            };
+            AnalyticsManager.SendCustomEvent("TrapHit", data);
+
             PlayerMouse player = collision.GetComponent<PlayerMouse>();
 
             originalSpeed = player.catchUpSpeed;

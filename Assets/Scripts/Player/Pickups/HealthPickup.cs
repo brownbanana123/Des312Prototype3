@@ -1,3 +1,5 @@
+using Abertay.Analytics;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
@@ -12,6 +14,16 @@ public class HealthPickup : MonoBehaviour
         { 
             PlayerHealth playerHealth = collision.GetComponentInParent<PlayerHealth>();
 
+            float healthBeforePickup = playerHealth.health;
+
+            Dictionary<string, object> data = new Dictionary<string, object>()
+            {
+                {"Health Before Pickup", healthBeforePickup},
+                {"PosX", (transform.position.x)},
+                {"PosY", (transform.position.y)}
+            };
+
+            AnalyticsManager.SendCustomEvent("Health Pickup", data);
             if (playerHealth != null)
             {
                 playerHealth.health += healAmount;

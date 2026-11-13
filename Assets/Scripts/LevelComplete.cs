@@ -17,7 +17,7 @@ public class LevelComplete : MonoBehaviour
 
         Dictionary<string, object> data = new Dictionary<string, object>()
         {
-            {"Completion Time", completeTime},//the time in seconds that the level was completed at
+            {"CompletionTime", completeTime},//the time in seconds that the level was completed at
         };
         AnalyticsManager.SendCustomEvent("LevelComplete", data); //if the level was completed during this users run
 

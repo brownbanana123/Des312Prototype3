@@ -44,7 +44,7 @@ public class PlayerHealth : MonoBehaviour
                 {"PosX", (transform.position.x)},
                 {"PosY", (transform.position.y)}
             };
-        AnalyticsManager.SendCustomEvent("Enemy Hit Position", data);
+        AnalyticsManager.SendCustomEvent("EnemyHitPosition", data);
 
         health -= damage;
         healthBar.value = health;
