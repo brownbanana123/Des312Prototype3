@@ -23,7 +23,7 @@ public class HealthPickup : MonoBehaviour
                 {"PosY", (transform.position.y)}
             };
 
-            AnalyticsManager.SendCustomEvent("Health Pickup", data);
+            AnalyticsManager.SendCustomEvent("HealthPickup", data);
             if (playerHealth != null)
             {
                 playerHealth.health += healAmount;

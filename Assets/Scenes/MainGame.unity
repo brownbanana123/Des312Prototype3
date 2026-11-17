@@ -1021,7 +1021,6 @@ MonoBehaviour:
   - {fileID: 1616500922}
   doorText: {fileID: 1649699366}
   textTime: 2
-  plateName: 
 --- !u!212 &388808485
 SpriteRenderer:
   serializedVersion: 3
@@ -1232,7 +1231,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94ac615eca399d342ab7933067a5de77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraMovement
-  CameraSpeed: 2
+  CameraSpeed: 3
 --- !u!1 &586905752
 GameObject:
   m_ObjectHideFlags: 0
@@ -290847,7 +290846,6 @@ MonoBehaviour:
   - {fileID: 693199871}
   doorText: {fileID: 1649699366}
   textTime: 2
-  plateName: 
 --- !u!61 &642804104
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -292510,7 +292508,6 @@ MonoBehaviour:
   - {fileID: 2106815819}
   doorText: {fileID: 1649699366}
   textTime: 2
-  plateName: 
 --- !u!212 &1069569570
 SpriteRenderer:
   serializedVersion: 3
@@ -384015,6 +384012,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMouse
   catchUpSpeed: 0.12
+  speedBoosted: 0
+  speedTimer: 0
+  speedBoostTime: 4
 --- !u!114 &1963661288
 MonoBehaviour:
   m_ObjectHideFlags: 0
