@@ -4,7 +4,7 @@ using Abertay.Analytics;
 
 public class SpeedPickup : MonoBehaviour
 {
-    public float speedIncrease = 0.12f;
+    public float speedIncrease = 0.12f; // the amount that the speed pickup increased your health (in this case doubling speed as default is 0.12)
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -18,7 +18,7 @@ public class SpeedPickup : MonoBehaviour
             };
             AnalyticsManager.SendCustomEvent("SpeedPickup", data);
 
-            player.SpeedBoost(speedIncrease);
+            player.SpeedBoost(speedIncrease); //calls function SpeedBoost from PlayerMouse
 
             Destroy(gameObject);
         }

@@ -6,7 +6,10 @@ using Abertay.Analytics;
 public class PressurePlate : MonoBehaviour
 {
     public Door[] doors;
+    public DisappearingDoor[] disappearingDoors;
     public TMP_Text doorText;
+
+    public GameObject enemy;
 
     public float textTime;
 
@@ -38,7 +41,14 @@ public class PressurePlate : MonoBehaviour
         {
             door.OpenDoor();
         }
-        
+        foreach (DisappearingDoor door in disappearingDoors)
+        {
+            door.OpenDoor();
+        }
+        if (enemy != null)
+        {
+            enemy.SetActive(true);
+        }
 
         doorText.gameObject.SetActive(true);
 

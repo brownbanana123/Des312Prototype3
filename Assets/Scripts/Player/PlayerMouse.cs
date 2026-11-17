@@ -6,13 +6,13 @@ public class PlayerMouse : MonoBehaviour
     Rigidbody2D rb;
     Vector2 mousePosition;
 
-    public float catchUpSpeed;
+    public float catchUpSpeed; // speed that the player tries to catch up to the mouse essentially move speed 
 
     private float normalSpeed;
 
-    public bool speedBoosted = false;
-    public float speedTimer = 0f;
-    public float speedBoostTime = 4f;
+    public bool speedBoosted = false; 
+    public float speedTimer = 0f; //timer for speedboost 
+    public float speedBoostTime = 4f; //total time speed boost lasts
 
     void Start()
     {
@@ -29,7 +29,7 @@ public class PlayerMouse : MonoBehaviour
         {
             speedTimer += Time.deltaTime;
 
-            if (speedTimer >= speedBoostTime) 
+            if (speedTimer >= speedBoostTime) //once timer reaches 4 seconds the speed boost stops 
             {
                 catchUpSpeed = normalSpeed;
                 speedBoosted = false;
@@ -44,7 +44,7 @@ public class PlayerMouse : MonoBehaviour
         rb.MovePosition(newPosition);
     }
 
-    public void SpeedBoost(float speedIncrease) 
+    public void SpeedBoost(float speedIncrease) //function to increase speed when called 
     {
         catchUpSpeed = normalSpeed + speedIncrease;
 
