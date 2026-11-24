@@ -10,7 +10,7 @@ public class PlayerMouse : MonoBehaviour
 
     private float normalSpeed;
 
-    public bool speedBoosted = false; 
+    public bool speedBoosted = false; //active for length of speed pickup
     public float speedTimer = 0f; //timer for speedboost 
     public float speedBoostTime = 4f; //total time speed boost lasts
 

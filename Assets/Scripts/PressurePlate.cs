@@ -17,6 +17,8 @@ public class PressurePlate : MonoBehaviour
 
     private float timer;
     private bool showText;
+    private bool hasBeenPressed;
+    public bool onlyOnce;
     void Update()
     {
         if (showText)
@@ -39,20 +41,26 @@ public class PressurePlate : MonoBehaviour
         };
         AnalyticsManager.SendCustomEvent("PlateActivated", data);
 
-        foreach (Door door in doors)
+        if (onlyOnce && hasBeenPressed) //janky fix for the start plate being pressed and needing it to work different than other fixes
+            return;
+        if (onlyOnce)
+            hasBeenPressed = true;
+
+        foreach (Door door in doors) //for my main opening doors that open and COULD close again
         {
             door.OpenDoor();
         }
-        foreach (DisappearingDoor door in disappearingDoors)
+        foreach (DisappearingDoor door in disappearingDoors) //for spawn doors that disappear upon pressing start plate
         {
             door.OpenDoor();
         }
-        if (enemy != null)
+        if (enemy != null) //for activating enemy (works for the starting plate as you need to press that to leave start
         {
             enemy.SetActive(true);
         }
 
-        EnemySpawnPoints.EnemySpawnpoint();
+
+        EnemySpawnPoints.EnemySpawnpoint(); //calls the enemy to spawn on one of 5 assigned points at random
 
 
 
