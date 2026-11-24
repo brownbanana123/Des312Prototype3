@@ -6,7 +6,7 @@ public class PlayerMouse : MonoBehaviour
     Rigidbody2D rb;
     Vector2 mousePosition;
 
-    public float catchUpSpeed; // speed that the player tries to catch up to the mouse essentially move speed 
+    public float catchUpSpeed; // speed that the player tries to catch up to the mouse essentially CURRENT move speed 
 
     private float normalSpeed;
 

@@ -5,6 +5,8 @@ using Abertay.Analytics;
 
 public class PressurePlate : MonoBehaviour
 {
+    public EnemySpawn EnemySpawnPoints;
+
     public Door[] doors;
     public DisappearingDoor[] disappearingDoors;
     public TMP_Text doorText;
@@ -49,6 +51,10 @@ public class PressurePlate : MonoBehaviour
         {
             enemy.SetActive(true);
         }
+
+        EnemySpawnPoints.EnemySpawnpoint();
+
+
 
         doorText.gameObject.SetActive(true);
 
