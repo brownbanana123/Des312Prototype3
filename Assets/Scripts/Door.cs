@@ -21,7 +21,7 @@ public class Door : MonoBehaviour
     private NavMeshObstacle obstacle;
     void Start()
     {
-        obstacle = GetComponent<NavMeshObstacle>();
+        obstacle = GetComponent<NavMeshObstacle>(); //this is a component of nav mesh that makes the enemy see anything marked as an obstacle like a tilemap collision wall
 
         closedPosition = transform.position;
         openedPosition = closedPosition + transform.up * distance;
@@ -54,7 +54,7 @@ public class Door : MonoBehaviour
 
     public void OpenDoor()
     {
-        if (!isOpen && enemy != null)
+        if (!isOpen && enemy != null) //this shouldnt need the enemy!= null but just incase something goes wrong and it somehow turns off a failsafe
         {
             enemy.SpeedIncrease();
         }
