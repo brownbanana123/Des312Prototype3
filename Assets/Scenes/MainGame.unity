@@ -835,6 +835,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   target: {fileID: 957898786}
+  doorSpeedIncrease: 0.5
+  enemyDesiredMaxSpeed: 5.5
 --- !u!212 &170314913
 SpriteRenderer:
   serializedVersion: 3
@@ -1244,7 +1246,7 @@ MonoBehaviour:
   - {fileID: 1616500922}
   disappearingDoors: []
   doorText: {fileID: 1649699366}
-  enemy: {fileID: 0}
+  enemy: {fileID: 170314911}
   textTime: 2
 --- !u!212 &388808485
 SpriteRenderer:
@@ -291111,7 +291113,7 @@ MonoBehaviour:
   - {fileID: 693199871}
   disappearingDoors: []
   doorText: {fileID: 1649699366}
-  enemy: {fileID: 0}
+  enemy: {fileID: 170314911}
   textTime: 2
 --- !u!61 &642804104
 BoxCollider2D:
@@ -291191,6 +291193,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b744242ce078ee49abeef948209989f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
+  enemy: {fileID: 0}
   distance: 1
   speed: 0.2
   stayOpen: 1
@@ -292902,6 +292905,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b744242ce078ee49abeef948209989f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
+  enemy: {fileID: 0}
   distance: 0.8
   speed: 0.4
   stayOpen: 0
@@ -293003,7 +293007,7 @@ MonoBehaviour:
   - {fileID: 2106815819}
   disappearingDoors: []
   doorText: {fileID: 1649699366}
-  enemy: {fileID: 0}
+  enemy: {fileID: 170314911}
   textTime: 2
 --- !u!212 &1069569570
 SpriteRenderer:
@@ -293628,7 +293632,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1440724839
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -371280,6 +371284,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b744242ce078ee49abeef948209989f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
+  enemy: {fileID: 0}
   distance: 1
   speed: 0.2
   stayOpen: 1
@@ -372055,6 +372060,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b744242ce078ee49abeef948209989f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
+  enemy: {fileID: 0}
   distance: 0.8
   speed: 0.2
   stayOpen: 1
@@ -399367,6 +399373,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b744242ce078ee49abeef948209989f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
+  enemy: {fileID: 0}
   distance: 0.9
   speed: 0.2
   stayOpen: 0
@@ -399600,6 +399607,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b744242ce078ee49abeef948209989f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
+  enemy: {fileID: 0}
   distance: 1
   speed: 0.2
   stayOpen: 1

@@ -4,6 +4,8 @@ using UnityPipeline.Microsoft.CodeAnalysis.CSharp.Syntax;
 
 public class Door : MonoBehaviour
 {
+    public Enemy enemy;
+
     public float distance = 0;
     public float speed = 0;
 
@@ -51,7 +53,11 @@ public class Door : MonoBehaviour
     }
 
     public void OpenDoor()
-    { 
+    {
+        if (!isOpen && enemy != null)
+        {
+            enemy.SpeedIncrease();
+        }
         isOpen = true;
         closeTimer = 0f;
         obstacle.enabled = false;
