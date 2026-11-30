@@ -5,20 +5,20 @@ using Abertay.Analytics;
 
 public class PressurePlate : MonoBehaviour
 {
-    public EnemySpawn EnemySpawnPoints;
+    public EnemySpawn EnemySpawnPoints; //passing in from enemyspawn to do with the starting plate
 
-    public Door[] doors;
-    public DisappearingDoor[] disappearingDoors;
+    public Door[] doors; //for normal sliding doors 
+    public DisappearingDoor[] disappearingDoors; //for start doors 
     public TMP_Text doorText;
 
     public GameObject enemy;
 
     public float textTime;
 
-    private float timer;
+    private float timer; //text on screen timer
     private bool showText;
-    private bool hasBeenPressed;
-    public bool onlyOnce;
+    private bool hasBeenPressed; //for starting plate
+    public bool onlyOnce; //for the starting plate
     void Update()
     {
         if (showText)
@@ -35,16 +35,22 @@ public class PressurePlate : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Dictionary<string, object> data = new Dictionary<string, object>()
-        {
-            {"Plate", gameObject.name},
-        };
-        AnalyticsManager.SendCustomEvent("PlateActivated", data);
+
 
         if (onlyOnce && hasBeenPressed) //janky fix for the start plate being pressed and needing it to work different than other fixes
             return;
+
         if (onlyOnce)
             hasBeenPressed = true;
+
+        if (!onlyOnce) //so that multiple logs of starting plate cant be activated and logged in spreadsheet
+        {
+                Dictionary<string, object> data = new Dictionary<string, object>()
+            {
+                {"Plate", gameObject.name},
+            };
+                AnalyticsManager.SendCustomEvent("PlateActivated", data);
+        }
 
         foreach (Door door in doors) //for my main opening doors that open and COULD close again
         {
@@ -54,13 +60,14 @@ public class PressurePlate : MonoBehaviour
         {
             door.OpenDoor();
         }
-        if (enemy != null) //for activating enemy (works for the starting plate as you need to press that to leave start
+        if (enemy != null && EnemySpawnPoints != null) //for activating enemy (works for the starting plate as you need to press that to leave start room)
         {
-            enemy.SetActive(true);
+            EnemySpawnPoints.EnemySpawnpoint(); //calls the enemy to spawn on one of 5 assigned points at random
+            enemy.SetActive(true); //turn on enemy at start of ggame 
         }
 
 
-        EnemySpawnPoints.EnemySpawnpoint(); //calls the enemy to spawn on one of 5 assigned points at random
+        
 
 
 
