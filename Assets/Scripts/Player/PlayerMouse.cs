@@ -48,7 +48,7 @@ public class PlayerMouse : MonoBehaviour
 
                 sprite.color = originalColour;
                 timerAudio.Stop();
-                bellAudio.PlayOneShot(bellSound);
+                bellAudio.PlayOneShot(bellSound); //signify end of speed/invinc
             }
         }
     }
@@ -64,11 +64,11 @@ public class PlayerMouse : MonoBehaviour
         catchUpSpeed = normalSpeed + speedIncrease;
 
         speedBoosted = true;
-        speedTimer = 0f;
+        speedTimer = 0f; //actual timer that adjusts speed
 
         sprite.color = Color.yellow;
 
-        timerAudio.clip = timerSound;
+        timerAudio.clip = timerSound; // start timer SOUND when effect starts
         timerAudio.loop = true;
         timerAudio.Play();
     }
