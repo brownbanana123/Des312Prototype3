@@ -5,6 +5,9 @@ using Abertay.Analytics;
 
 public class PlayerHealth : MonoBehaviour
 {
+    private SpriteRenderer sprite;
+    public float damageFlickerSpeed = 5f;
+
     public GameObject DeathScreen;
 
     public float health = 100;
@@ -22,6 +25,8 @@ public class PlayerHealth : MonoBehaviour
 
         healthBar.maxValue = maxHealth;
         healthBar.value = health;
+
+        sprite = GetComponent<SpriteRenderer>();
     }
     void Update()
     {
@@ -29,11 +34,30 @@ public class PlayerHealth : MonoBehaviour
         {
             invincibleTimer += Time.deltaTime;
 
-            if (invincibleTimer > invincibilityTime) 
+            if (!GetComponent<PlayerMouse>().speedBoosted)
             {
-                invincible = false;
-                invincibleTimer = 0;
+               if (Mathf.PingPong(invincibleTimer * damageFlickerSpeed, 1f) > 0.5f) //using the PingPong implemented into my game from Ketra Games tutorial https://www.youtube.com/watch?v=DVSBkN37MR0&t=7s
+                {
+                    sprite.color = new Color(1f, 0.4f, 0.4f);             //Color.red;
+                    }
+               else
+                    {
+                        sprite.color = Color.white; //should flicker between default white and red when in that taken damage period
+                    }
+                
             }
+
+
+            if (invincibleTimer > invincibilityTime) 
+                {
+                    invincible = false;
+                    invincibleTimer = 0;
+
+                if (!GetComponent<PlayerMouse>().speedBoosted) //just to make sure that it ends on white 
+                {
+                    sprite.color = Color.white;
+                }
+                }
         }
     }
     public void TakeDamage(float damage)
