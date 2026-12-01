@@ -3,6 +3,12 @@ using UnityEngine.Rendering;
 
 public class PlayerMouse : MonoBehaviour
 {
+    public AudioSource timerAudio; 
+    public AudioSource bellAudio; //timer and bell for the speed pickup to signify limited time and when it ends
+
+    public AudioClip timerSound;
+    public AudioClip bellSound;
+    
     Rigidbody2D rb;
     Vector2 mousePosition;
 
@@ -41,6 +47,8 @@ public class PlayerMouse : MonoBehaviour
                 speedTimer = 0f;
 
                 sprite.color = originalColour;
+                timerAudio.Stop();
+                bellAudio.PlayOneShot(bellSound);
             }
         }
     }
@@ -59,5 +67,9 @@ public class PlayerMouse : MonoBehaviour
         speedTimer = 0f;
 
         sprite.color = Color.yellow;
+
+        timerAudio.clip = timerSound;
+        timerAudio.loop = true;
+        timerAudio.Play();
     }
 }

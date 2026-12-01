@@ -11,6 +11,9 @@ public class PressurePlate : MonoBehaviour
     public DisappearingDoor[] disappearingDoors; //for start doors 
     public TMP_Text doorText;
 
+    public AudioSource audioSource;
+    public AudioClip plateSound;
+
     public GameObject enemy;
 
     public float textTime;
@@ -42,6 +45,8 @@ public class PressurePlate : MonoBehaviour
 
         if (onlyOnce)
             hasBeenPressed = true;
+
+        audioSource.PlayOneShot(plateSound); //Audio is here so that the start plate one can only play once. used GameDevBeginner tutorial for audio as have not really used audio in unity https://www.youtube.com/watch?v=p8KswsmGlpc
 
         if (!onlyOnce) //so that multiple logs of starting plate cant be activated and logged in spreadsheet
         {
