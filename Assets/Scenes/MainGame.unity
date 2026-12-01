@@ -401952,6 +401952,14 @@ PrefabInstance:
       value: SpeedPickup
       objectReference: {fileID: 0}
     - target: {fileID: 6628533128834935121, guid: 72de1cc3d866e3b4aa2331e7c1ddbba4, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6628533128834935121, guid: 72de1cc3d866e3b4aa2331e7c1ddbba4, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6628533128834935121, guid: 72de1cc3d866e3b4aa2331e7c1ddbba4, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.553
       objectReference: {fileID: 0}
