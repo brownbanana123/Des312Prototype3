@@ -14,11 +14,16 @@ public class PlayerMouse : MonoBehaviour
     public float speedTimer = 0f; //timer for speedboost 
     public float speedBoostTime = 4f; //total time speed boost lasts
 
+    private SpriteRenderer sprite;
+    private Color originalColour;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
 
         normalSpeed = catchUpSpeed;
+
+        sprite = GetComponent<SpriteRenderer>();
+        originalColour = sprite.color;
     }
 
     void Update()
@@ -34,6 +39,8 @@ public class PlayerMouse : MonoBehaviour
                 catchUpSpeed = normalSpeed;
                 speedBoosted = false;
                 speedTimer = 0f;
+
+                sprite.color = originalColour;
             }
         }
     }
@@ -49,6 +56,8 @@ public class PlayerMouse : MonoBehaviour
         catchUpSpeed = normalSpeed + speedIncrease;
 
         speedBoosted = true;
-        speedTimer = 0f; 
+        speedTimer = 0f;
+
+        sprite.color = Color.yellow;
     }
 }

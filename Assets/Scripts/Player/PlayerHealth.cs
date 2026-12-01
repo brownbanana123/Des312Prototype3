@@ -41,6 +41,9 @@ public class PlayerHealth : MonoBehaviour
         if (invincible) //stops damage being taken if invincible is true  
             return;
 
+        if (GetComponent<PlayerMouse>().speedBoosted)
+            return;
+
         Dictionary<string, object> data = new Dictionary<string, object>()
             {
                 {"PosX", (transform.position.x)},
