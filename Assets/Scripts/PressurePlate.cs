@@ -7,6 +7,9 @@ public class PressurePlate : MonoBehaviour
 {
     public EnemySpawn EnemySpawnPoints; //passing in from enemyspawn to do with the starting plate
 
+
+    public GameObject tutorialText;
+
     public Door[] doors; //for normal sliding doors 
     public DisappearingDoor[] disappearingDoors; //for start doors 
     public TMP_Text doorText;
@@ -44,6 +47,7 @@ public class PressurePlate : MonoBehaviour
             return;
 
         if (onlyOnce)
+            tutorialText.gameObject.SetActive(false);
             hasBeenPressed = true;
 
         audioSource.PlayOneShot(plateSound); //Audio is here so that the start plate one can only play once. used GameDevBeginner tutorial for audio as have not really used audio in unity https://www.youtube.com/watch?v=p8KswsmGlpc
