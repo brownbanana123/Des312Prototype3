@@ -9,6 +9,9 @@ public class Door : MonoBehaviour
     public float distance = 0;
     public float speed = 0;
 
+    public AudioSource audioSource;
+    public AudioClip doorSound;
+
     public bool stayOpen = false;   //for deciding if the door is to close after amount of time
     public float closeDelay = 0;    //delay before door starts closing IF stayOpen is false
 
@@ -54,9 +57,15 @@ public class Door : MonoBehaviour
 
     public void OpenDoor()
     {
-        if (!isOpen && enemy != null) //this shouldnt need the enemy!= null but just incase something goes wrong and it somehow turns off a failsafe
+        if (!isOpen) 
         {
-            enemy.SpeedIncrease();
+            audioSource.PlayOneShot(doorSound);
+
+            if (enemy != null) //this shouldnt need the enemy!= null but just incase something goes wrong and it somehow turns off a failsafe
+            {
+                enemy.SpeedIncrease();
+            }
+            
         }
         isOpen = true;
         closeTimer = 0f;
