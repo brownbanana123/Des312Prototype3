@@ -10,6 +10,11 @@ public class PlayerHealth : MonoBehaviour
 
     public GameObject DeathScreen;
 
+    public AudioSource damageAudio;
+    public AudioClip damageSound;
+    public AudioSource deathAudio;
+    public AudioClip deathSound;
+
     public float health = 100;
     public float maxHealth = 100;
 
@@ -76,12 +81,14 @@ public class PlayerHealth : MonoBehaviour
         AnalyticsManager.SendCustomEvent("EnemyHitPosition", data);
 
         health -= damage;
+        damageAudio.PlayOneShot(damageSound);
         healthBar.value = health;
-
         invincible = true;
 
         if (health <= 0)
         {
+            deathAudio.PlayOneShot(deathSound);
+
             DeathScreen.SetActive(true);
             Time.timeScale = 0;
             Destroy(gameObject);
