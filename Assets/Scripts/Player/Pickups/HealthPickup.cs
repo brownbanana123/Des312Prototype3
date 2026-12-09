@@ -7,6 +7,8 @@ public class HealthPickup : MonoBehaviour
 {
     public float healAmount = 40f;
 
+    public AudioClip healSound;
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         Debug.Log("Heart");
@@ -35,6 +37,9 @@ public class HealthPickup : MonoBehaviour
             }
 
             playerHealth.healthBar.value = playerHealth.health;
+
+            collision.GetComponent<AudioSource>().PlayOneShot(healSound); //uses players existing audio sources as health pickup is prefab
+
             Destroy(gameObject);
         }   
     }

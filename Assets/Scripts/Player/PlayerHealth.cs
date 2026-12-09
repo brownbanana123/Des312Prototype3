@@ -81,7 +81,7 @@ public class PlayerHealth : MonoBehaviour
         AnalyticsManager.SendCustomEvent("EnemyHitPosition", data);
 
         health -= damage;
-        damageAudio.PlayOneShot(damageSound);
+        damageAudio.PlayOneShot(damageSound); //THIS IS THE ONE ONE SEPERATE GAME OBJECT IN DEATHSTUFF 
         healthBar.value = health;
         invincible = true;
 

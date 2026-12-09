@@ -107,6 +107,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthPickup
   healAmount: 40
+  healAudio: {fileID: 0}
+  healSound: {fileID: 8300000, guid: 19701f3284bad0f49a13fd0fc0555fde, type: 3}
 --- !u!61 &7898474520125640365
 BoxCollider2D:
   m_ObjectHideFlags: 0
