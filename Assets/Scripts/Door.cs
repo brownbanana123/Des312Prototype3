@@ -18,16 +18,18 @@ public class Door : MonoBehaviour
     private Vector3 closedPosition; 
     private Vector3 openedPosition;
     
-    private bool isOpen = false;
-    private float closeTimer = 0f;
+    private bool isOpen = false; //for the function of door opening 
+    private float closeTimer = 0f; 
 
     private NavMeshObstacle obstacle;
+
+    private bool checkHasOpened = false; //for making sure doors only increase speed once
     void Start()
     {
         obstacle = GetComponent<NavMeshObstacle>(); //this is a component of nav mesh that makes the enemy see anything marked as an obstacle like a tilemap collision wall
 
-        closedPosition = transform.position;
-        openedPosition = closedPosition + transform.up * distance;
+        closedPosition = transform.position; //where the door starts
+        openedPosition = closedPosition + transform.up * distance; //where door ends up
     }
 
     // Update is called once per frame
@@ -60,12 +62,14 @@ public class Door : MonoBehaviour
         if (!isOpen) 
         {
             audioSource.PlayOneShot(doorSound);
-
-            if (enemy != null) //this shouldnt need the enemy!= null but just incase something goes wrong and it somehow turns off a failsafe
+            if (!checkHasOpened)
             {
-                enemy.SpeedIncrease();
+                if (enemy != null) //this shouldnt need the enemy!= null but just incase something goes wrong and it somehow turns off a failsafe
+                {
+                    enemy.SpeedIncrease();
+                }
+                checkHasOpened = true;
             }
-            
         }
         isOpen = true;
         closeTimer = 0f;
