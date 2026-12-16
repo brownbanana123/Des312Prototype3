@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.AI;
-using UnityPipeline.Microsoft.CodeAnalysis.CSharp.Syntax;
 
 public class Door : MonoBehaviour
 {
