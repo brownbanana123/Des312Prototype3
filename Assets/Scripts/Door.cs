@@ -60,7 +60,10 @@ public class Door : MonoBehaviour
     {
         if (!isOpen) 
         {
-            audioSource.PlayOneShot(doorSound);
+            if (audioSource != null && doorSound != null) //addded due to issue with final build not opening final doors haha. 
+            {
+                audioSource.PlayOneShot(doorSound);
+            }
             if (!checkHasOpened)
             {
                 if (enemy != null) //this shouldnt need the enemy!= null but just incase something goes wrong and it somehow turns off a failsafe
